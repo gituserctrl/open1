@@ -1,0 +1,9 @@
+node_modules/
+out/
+seg/
+stills/
+*.mp4
+audio/line_*.wav
+audio/lines.json
+audio/words_new.json
+audio/warp.json

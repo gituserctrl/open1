@@ -1,0 +1,11 @@
+{
+  "name": "hello-world-intro",
+  "private": true,
+  "description": "5 second Hello World stick-figure intro rendered in GitHub Actions",
+  "scripts": {
+    "render": "node engine/tools/render.js video out/silent.mp4"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

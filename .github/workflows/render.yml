@@ -20,11 +20,22 @@ jobs:
       - name: Setup FFmpeg
         uses: AnimMouse/setup-ffmpeg@v1
 
-      - name: Install dependencies
+      - name: Install Node dependencies
         run: npm install
 
-      - name: Render animation to MP4
-        run: npx remotion render MyComp out/video.mp4
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Render animation to video
+        run: |
+          mkdir -p out
+          node engine/tools/render.js video out/silent.mp4
+
+      - name: Mux audio
+        run: |
+          ffmpeg -y -v error -i out/silent.mp4 -i audio/mix.wav \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 \
+            -shortest -movflags +faststart out/video.mp4
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4

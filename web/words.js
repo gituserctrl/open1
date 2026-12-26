@@ -1,0 +1,1 @@
+const WORDS=[{"w": "Hello", "s": 0.0, "e": 0.48, "line": 0}, {"w": "world!", "s": 0.48, "e": 1.191, "line": 0}];

@@ -29,11 +29,12 @@ jobs:
       - name: Render animation to video
         run: |
           mkdir -p out
-          node engine/tools/render.js video out/silent.mp4
+          cd left
+          node ../engine/tools/render.js video ../out/silent.mp4
 
       - name: Mux audio
         run: |
-          ffmpeg -y -v error -i out/silent.mp4 -i audio/mix.wav \
+          ffmpeg -y -v error -i out/silent.mp4 -i left/audio/mix.wav \
             -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 \
             -shortest -movflags +faststart out/video.mp4
 
